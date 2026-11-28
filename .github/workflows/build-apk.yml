@@ -17,13 +17,7 @@ jobs:
         run: |
           mkdir buildsrc
           unzip -q Three_Islands_City_Android_Project_v11.zip -d buildsrc
-      - name: Enable AndroidX
-  run: |
-    if grep -q '^android.useAndroidX=' buildsrc/gradle.properties 2>/dev/null; then
-      sed -i 's/^android.useAndroidX=.*/android.useAndroidX=true/' buildsrc/gradle.properties
-    else
-      echo 'android.useAndroidX=true' >> buildsrc/gradle.properties
-    fi
+      
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
